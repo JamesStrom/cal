@@ -1,4 +1,4 @@
-import handleEvent from "@api/event-types/[id]";
+import handleEventType from "@api/event-types/[id]";
 import { createMocks } from "node-mocks-http";
 
 import prisma from "@calcom/prisma";
@@ -12,7 +12,7 @@ describe("GET /api/event-types/[id] with valid id as string returns an event-typ
       },
     });
     const event = await prisma.eventType.findUnique({ where: { id: 1 } });
-    await handleEvent(req, res);
+    await handleEventType(req, res);
 
     expect(res._getStatusCode()).toBe(200);
     expect(JSON.parse(res._getData())).toStrictEqual({ data: event });
@@ -29,7 +29,7 @@ describe("GET /api/event-types/[id] errors if query id is number, requires a str
         id: 1, // passing query as a number, which should fail as nextjs will try to parse it as a string
       },
     });
-    await handleEvent(req, res);
+    await handleEventType(req, res);
 
     expect(res._getStatusCode()).toBe(400);
     expect(JSON.parse(res._getData())).toStrictEqual([
@@ -52,7 +52,7 @@ describe("GET /api/event-types/[id] an id not present in db like 0, throws 404 n
         id: "0", // There's no event type with id 0
       },
     });
-    await handleEvent(req, res);
+    await handleEventType(req, res);
 
     expect(res._getStatusCode()).toBe(404);
     expect(JSON.parse(res._getData())).toStrictEqual({ message: "Event type not found" });
@@ -67,7 +67,7 @@ describe("POST /api/event-types/[id] fails, only GET allowed", () => {
         id: "1",
       },
     });
-    await handleEvent(req, res);
+    await handleEventType(req, res);
 
     expect(res._getStatusCode()).toBe(405);
     expect(JSON.parse(res._getData())).toStrictEqual({ message: "Only GET Method allowed" });
