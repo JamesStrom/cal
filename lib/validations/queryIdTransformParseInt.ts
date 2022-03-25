@@ -14,10 +14,10 @@ const schemaQueryId = z
   })
   .strict();
 
-const withValidQueryId = withValidation({
+const withValidQueryIdTransformParseInt = withValidation({
   schema: schemaQueryId,
   type: "Zod",
   mode: "query",
 });
 
-export { schemaQueryId, withValidQueryId };
+export { schemaQueryId, withValidQueryIdTransformParseInt };
