@@ -74,7 +74,4 @@ describe("POST /api/teams/[id] fails, only GET allowed", () => {
   });
 });
 
-afterAll((done) => {
-  prisma.$disconnect().then();
-  done();
-});
+
