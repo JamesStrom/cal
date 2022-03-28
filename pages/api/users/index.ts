@@ -9,11 +9,7 @@ type ResponseData = {
 };
 
 export default async function user(req: NextApiRequest, res: NextApiResponse<ResponseData>) {
-  try {
-    const users = await prisma.user.findMany();
-    res.status(200).json({ data: { ...users } });
-  } catch (error) {
-    // FIXME: Add zod for validation/error handling
-    res.status(400).json({ error: error });
-  }
+  const data = await prisma.user.findMany();
+  if (data) res.status(200).json({ data });
+  else res.status(400).json({ error: "No data found" });
 }
