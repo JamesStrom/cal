@@ -17,21 +17,16 @@ export async function editUser(req: NextApiRequest, res: NextApiResponse<Respons
   const safeQuery = await schemaQueryIdParseInt.safeParse(query);
   const safeBody = await schemaUser.safeParse(body);
 
-  if (method === "PATCH") {
-    if (safeQuery.success && safeBody.success) {
-      await prisma.user.update({
+  if (method === "PATCH" && safeQuery.success && safeBody.success) {
+      const data = await prisma.user.update({
         where: { id: safeQuery.data.id },
         data: safeBody.data,
-      }).then(user => {
-        res.status(200).json({ data: user });
-      }).catch(error => {
-        res.status(404).json({ message: `Event type with ID ${safeQuery.data.id} not found and wasn't updated`, error })
-      });
-    }
-  } else {
+      })
+    if (data) res.status(200).json({ data });
+    else res.status(404).json({ message: `Event type with ID ${safeQuery.data.id} not found and wasn't updated`, error })
+
     // Reject any other HTTP method than POST
-    res.status(405).json({ message: "Only PATCH Method allowed for updating users"  });
-  }
+  } else res.status(405).json({ message: "Only PATCH Method allowed for updating users"  });
 }
 
 export default withValidQueryIdTransformParseInt(withValidUser(editUser));

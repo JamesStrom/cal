@@ -15,14 +15,12 @@ export async function user(req: NextApiRequest, res: NextApiResponse<ResponseDat
   const { query, method } = req;
   const safe = await schemaQueryIdParseInt.safeParse(query);
   if (method === "GET" && safe.success) {
-    const user = await prisma.user.findUnique({ where: { id: safe.data.id } });
+    const data = await prisma.user.findUnique({ where: { id: safe.data.id } });
 
-    if (user) res.status(200).json({ data: user });
-    if (!user) res.status(404).json({ message: "Event type not found" });
-  } else {
+    if (data) res.status(200).json({ data });
+    if (!data) res.status(404).json({ message: "Event type not found" });
     // Reject any other HTTP method than POST
-    res.status(405).json({ message: "Only GET Method allowed" });
-  }
+  } else res.status(405).json({ message: "Only GET Method allowed" });
 }
 
 
