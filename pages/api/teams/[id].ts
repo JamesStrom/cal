@@ -90,7 +90,7 @@ export async function teamById(req: NextApiRequest, res: NextApiResponse<TeamRes
       await prisma.team
         .findUnique({ where: { id: safeQuery.data.id } })
         .then((data) => schemaTeamPublic.parse(data))
-        .then((data: TeamResponse) => res.status(200).json({ data }))
+        .then((data) => res.status(200).json({ data }))
         .catch((error: Error) =>
           res.status(404).json({ message: `Team with id: ${safeQuery.data.id} not found`, error })
         );
@@ -104,7 +104,7 @@ export async function teamById(req: NextApiRequest, res: NextApiResponse<TeamRes
           data: safeBody.data,
         })
         .then((team) => schemaTeamPublic.parse(team))
-        .then((data: TeamResponse) => res.status(200).json({ data }))
+        .then((data) => res.status(200).json({ data }))
         .catch((error: Error) =>
           res.status(404).json({ message: `Team with id: ${safeQuery.data.id} not found`, error })
         );
